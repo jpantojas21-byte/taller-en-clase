@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador Léxico</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #4a90e2;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background-color: #ffffff;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 1.25rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .section p {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 120px);
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3498db;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .result {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .result span {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .result.valid {
+            color: #2ecc71;
+        }
+
+        .result.invalid {
+            color: #e74c3c;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Verificador Léxico</h1>
+        
+        <!-- Verificación de correo -->
+        <div class="section">
+            <h2>1. Verificación de Correo Institucional</h2>
+            <p>Dominios válidos: <span class="code">curnvirtual.edu.co</span> o <span class="code">curn.edu.co</span></p>
+            <div class="input-group">
+                <input type="text" id="emailInput" placeholder="ej: usuario12@curnvirtual.edu.co">
+                <button onclick="verifyEmail()">Verificar</button>
+            </div>
+            <div id="emailResult" class="result hidden">
+                <span id="emailText"></span><span id="emailIcon" class="icon"></span>
+            </div>
+        </div>
+
+        <!-- Verificación hexadecimal -->
+        <div class="section">
+            <h2>2. Verificación de Número Hexadecimal</h2>
+            <p>Debe empezar con <span class="code">#</span> y tener 3 o 6 dígitos (0-9, A-F)</p>
+            <div class="input-group">
+                <input type="text" id="hexInput" placeholder="ej: #A1B2C3 o #FFF">
+                <button onclick="verifyHex()">Verificar</button>
+            </div>
+            <div id="hexResult" class="result hidden">
+                <span id="hexText"></span><span id="hexIcon" class="icon"></span>
+            </div>
+        </div>
+
+        <!-- Verificación decimal -->
+        <div class="section">
+            <h2>3. Verificación de Número Decimal</h2>
+            <p>Debe estar entre <span class="code">0,0</span> y <span class="code">5,0</span> con coma decimal</p>
+            <div class="input-group">
+                <input type="text" id="decimalInput" placeholder="ej: 2,5 o 0,0">
+                <button onclick="verifyDecimal()">Verificar</button>
+            </div>
+            <div id="decimalResult" class="result hidden">
+                <span id="decimalText"></span><span id="decimalIcon" class="icon"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Función para verificar correo
+        function verifyEmail() {
+            const input = document.getElementById('emailInput');
+            const resultDiv = document.getElementById('emailResult');
+            const resultText = document.getElementById('emailText');
+            const resultIcon = document.getElementById('emailIcon');
+            
+            const email = input.value.trim();
+            
+            // Expresión regular para verificar correos institucionales
+            const regex1 = /^[a-z]+\d{1,2}@curnvirtual\.edu\.co$/;
+            const regex2 = /^[aeiou][a-z]*[._][a-z]*@curn\.edu\.co$/;
+
+            const isValid = regex1.test(email) || regex2.test(email);
+
+            if (isValid) {
+                input.classList.add('valid');
+                input.classList.remove('invalid');
+                resultText.textContent = "El correo es válido";
+                resultIcon.textContent = "✔";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('valid');
+            } else {
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                resultText.textContent = "El correo no es válido";
+                resultIcon.textContent = "✘";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('invalid');
+            }
+        }
+
+        // Función para verificar hexadecimal
+        function verifyHex() {
+            const input = document.getElementById('hexInput');
+            const resultDiv = document.getElementById('hexResult');
+            const resultText = document.getElementById('hexText');
+            const resultIcon = document.getElementById('hexIcon');
+            
+            const hex = input.value.trim();
+            
+            // Expresión regular para verificar hexadecimal
+            const regex = /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/;
+
+            const isValid = regex.test(hex);
+
+            if (isValid) {
+                input.classList.add('valid');
+                input.classList.remove('invalid');
+                resultText.textContent = "El hexadecimal es válido";
+                resultIcon.textContent = "✔";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('valid');
+            } else {
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                resultText.textContent = "El hexadecimal no es válido";
+                resultIcon.textContent = "✘";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('invalid');
+            }
+        }
+
+        // Función para verificar decimal
+        function verifyDecimal() {
+            const input = document.getElementById('decimalInput');
+            const resultDiv = document.getElementById('decimalResult');
+            const resultText = document.getElementById('decimalText');
+            const resultIcon = document.getElementById('decimalIcon');
+            
+            const decimal = input.value.trim();
+            
+            // Expresión regular para verificar decimales
+            const regex = /^[0-4],\d$|^5,0$/;
+
+            const isValid = regex.test(decimal);
+
+            if (isValid) {
+                input.classList.add('valid');
+                input.classList.remove('invalid');
+                resultText.textContent = "El decimal es válido";
+                resultIcon.textContent = "✔";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('valid');
+            } else {
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                resultText.textContent = "El decimal no es válido";
+                resultIcon.textContent = "✘";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('invalid');
+            }
+        }
+    </script>
+
+</body>
+</html>
